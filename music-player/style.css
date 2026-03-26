@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.player-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 30px;
+    background: rgba(20, 20, 20, 0.95);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+}
+
+/* 黑胶唱片区域 */
+.vinyl-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.vinyl-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+}
+
+.vinyl {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.6),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    animation: spin 8s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl.playing {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-grooves {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle at center,
+        transparent 0px,
+        transparent 2px,
+        rgba(40, 40, 40, 0.3) 2px,
+        rgba(40, 40, 40, 0.3) 4px
+    );
+}
+
+.vinyl-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle, #2a2a2a 0%, #1a1a1a 100%);
+    box-shadow: 
+        inset 0 2px 8px rgba(0, 0, 0, 0.5),
+        0 2px 4px rgba(255, 255, 255, 0.05);
+}
+
+.vinyl-center::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0a0a0a;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.vinyl-shine {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 50%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.album-cover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: 
+        linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+/* 歌曲信息 */
+.song-info {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.song-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.artist-name {
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 0.3px;
+}
+
+/* 歌词显示区域 */
+.lyrics-container {
+    height: 180px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    position: relative;
+}
+
+.lyrics-container::before,
+.lyrics-container::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lyrics-container::before {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(20, 20, 20, 0.95), transparent);
+}
+
+.lyrics-container::after {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(20, 20, 20, 0.95), transparent);
+}
+
+.lyrics-content {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.lyric-line {
+    font-size: 15px;
+    line-height: 2.2;
+    color: #555;
+    transition: all 0.3s ease;
+}
+
+.lyric-line.active {
+    font-size: 17px;
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+/* 进度条 */
+.progress-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.time-current,
+.time-total {
+    font-size: 12px;
+    color: #666;
+    min-width: 36px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-fill {
+    width: 32%;
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.progress-bar:hover .progress-fill::after {
+    opacity: 1;
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    transition: all 0.2s ease;
+    padding: 8px;
+}
+
+.control-btn:hover {
+    color: #e0e0e0;
+    transform: scale(1.1);
+}
+
+.control-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+.play-btn {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.play-btn svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* 音量控制 */
+.volume-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+}
+
+.volume-icon {
+    width: 20px;
+    height: 20px;
+    color: #666;
+}
+
+.volume-bar {
+    width: 100px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.volume-fill {
+    width: 70%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+/* 响应式设计 */
+@media (max-width: 520px) {
+    .player-container {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+
+    .vinyl-wrapper {
+        width: 240px;
+        height: 240px;
+    }
+
+    .vinyl-center {
+        width: 85px;
+        height: 85px;
+    }
+
+    .album-cover {
+        width: 75px;
+        height: 75px;
+    }
+
+    .song-title {
+        font-size: 20px;
+    }
+
+    .lyrics-container {
+        height: 160px;
+    }
+}
